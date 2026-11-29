@@ -1,12 +1,22 @@
-# CC3PO Academy
+# CC3PO Academy — Applied AI & Automation Lab
 
-Learning platform and educational resources
+The website for the **CC3PO Applied AI & Automation Lab**: hands-on AI training for small businesses and nonprofits in California's Central Valley, launching January 2027.
 
-## Overview
+**Live at [academy.cc3po.com](https://academy.cc3po.com)**
 
-Learning platform and educational resources
+## What's here
 
-## Getting Started
+- **Two tracks** — Builder and Operator (`src/pages/tracks/`)
+- **Cohort and application pages** — cohort overview, apply, demo day, partners
+- **Full Spanish mirror** — every core page also lives under `src/pages/es/`, because the Central Valley audience is bilingual and the Lab's materials are too
+- Code of conduct, privacy, and application success pages
+
+## Stack
+
+- Astro 4 (static site) with `@astrojs/sitemap`
+- Node 20
+
+## Develop
 
 ```bash
 npm install
@@ -19,9 +29,11 @@ npm run dev
 npm run build
 ```
 
-## Deploy
+CI runs the build on every push and pull request to `main`. Netlify configuration lives in `netlify.toml`.
 
-This project auto-deploys via GitHub Actions on push to `main`.
+## Status
+
+Pre-launch. The Lab opens January 2027; this site is its front door and application surface.
 
 ## License
 
