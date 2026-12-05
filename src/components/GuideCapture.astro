@@ -39,7 +39,8 @@ const es = lang === 'es';
           <button type="submit" class="guide-submit">{es ? 'Enviarme la guía' : 'Send me the guide'}</button>
         </div>
         <p class="guide-done" id="guide-done" hidden>
-          {es ? 'Listo — gracias por tu interés.' : 'Done — thank you for your interest.'}
+          {es ? 'Listo — ' : 'Done — '}
+          <a href="/downloads/curriculum-guide.pdf" download>{es ? 'descarga la guía en PDF' : 'download the guide (PDF)'}</a>.
         </p>
         <p class="guide-error" id="guide-error" role="alert" hidden>
           {es ? 'Algo salió mal. Inténtalo de nuevo o llámanos al 209-701-1137.' : 'Something went wrong. Try again, or call us at 209-701-1137.'}
