@@ -102,7 +102,7 @@ const guideHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${pri
 const pagerHtml = `<!doctype html><html><head><meta charset="utf-8"><style>${printCss}</style></head><body>
   <p class="kicker">For employers &amp; community partners</p>
   <h1>Your people leave with systems that run.</h1>
-  <p class="sub">The CC3PO AI Builders Lab — "CC3PO AI Builders: From First Principles to Shipped Systems" — is a hands-on AI and automation program taught in Stockton by a former Tesla Vision engineer. The pilot year is free.</p>
+  <p class="sub">The CC3PO AI Builders Lab — "CC3PO AI Builders: From First Principles to Shipped Systems" — is a hands-on AI and automation program taught in Stockton by a former AutoPilot Data Analyst (Tesla, Aug 2017–Feb 2019). The pilot year is free.</p>
   <h2>What your people get</h2>
   <ul>
     <li><strong>24 working sessions over 12 months</strong> — two-hour evenings, monthly to start. Every session ends with a running artifact: a live URL, a workflow, a deployed service.</li>
