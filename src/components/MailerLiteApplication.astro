@@ -74,9 +74,12 @@ const s = {
      defaults render inputs at 14px (iOS zooms on focus) and a 41px submit.
      These overrides lift both to the fleet minimums without touching the
      form's content. */
-  .ml-form-wrap :global(.ml-embedded input),
-  .ml-form-wrap :global(.ml-embedded select),
-  .ml-form-wrap :global(.ml-embedded textarea) { font-size: 16px !important; }
+  .ml-form-wrap :global(.ml-embedded .ml-form-embedBody input.form-control),
+  .ml-form-wrap :global(.ml-embedded .ml-form-embedBody select.form-control),
+  .ml-form-wrap :global(.ml-embedded .ml-form-embedBody textarea.form-control),
+  .ml-form-wrap :global(.ml-embedded .ml-form-embedBody input),
+  .ml-form-wrap :global(.ml-embedded .ml-form-embedBody select),
+  .ml-form-wrap :global(.ml-embedded .ml-form-embedBody textarea) { font-size: 16px !important; }
   .ml-form-wrap :global(.ml-embedded button) { min-height: 44px; }
   @media (max-width: 640px) {
     .form { padding: 22px; }
