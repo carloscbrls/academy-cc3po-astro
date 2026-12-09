@@ -70,6 +70,14 @@ const s = {
   }
   .fineprint { color: var(--text-dim); font-size: 0.84rem; margin: 16px 0 0; }
   .fineprint a { color: var(--text-muted); text-decoration: underline; }
+  /* Fleet mobile standard applied to the embed's own controls: MailerLite's
+     defaults render inputs at 14px (iOS zooms on focus) and a 41px submit.
+     These overrides lift both to the fleet minimums without touching the
+     form's content. */
+  .ml-form-wrap :global(.ml-embedded input),
+  .ml-form-wrap :global(.ml-embedded select),
+  .ml-form-wrap :global(.ml-embedded textarea) { font-size: 16px !important; }
+  .ml-form-wrap :global(.ml-embedded button) { min-height: 44px; }
   @media (max-width: 640px) {
     .form { padding: 22px; }
   }
