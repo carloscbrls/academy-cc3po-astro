@@ -74,12 +74,14 @@ const s = {
      defaults render inputs at 14px (iOS zooms on focus) and a 41px submit.
      These overrides lift both to the fleet minimums without touching the
      form's content. */
-  .ml-form-wrap :global(.ml-embedded .ml-form-embedContainer .ml-form-align-center .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent .ml-form-fieldRow .ml-field-group input.form-control),
-  .ml-form-wrap :global(.ml-embedded .ml-form-embedContainer .ml-form-align-center .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent .ml-form-fieldRow .ml-field-group select.form-control),
-  .ml-form-wrap :global(.ml-embedded .ml-form-embedContainer .ml-form-align-center .ml-form-embedWrapper .ml-form-embedBody .ml-form-formContent .ml-form-fieldRow .ml-field-group textarea.form-control),
-  .ml-form-wrap :global(#mlb2-49714711 input.form-control),
-  .ml-form-wrap :global(#mlb2-49714711 select.form-control),
-  .ml-form-wrap :global(#mlb2-49714711 textarea.form-control) { font-size: 16px !important; }
+  /* MailerLite's payload stylesheet pins input font-size at 14px !important
+     under (1,4,1) specificity (#mlb2-… chain). The selectors below replay
+     that chain with two extra classes — (1,7,1) — so the fleet's 16px
+     minimum wins. If the form is ever rebuilt in MailerLite, the mlb2 id
+     changes and this override must be re-anchored. */
+  .ml-form-wrap :global(#mlb2-49714711.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .ml-field-group input.form-control),
+  .ml-form-wrap :global(#mlb2-49714711.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .ml-field-group textarea.form-control),
+  .ml-form-wrap :global(#mlb2-49714711.ml-form-embedContainer .ml-form-embedWrapper .ml-form-embedBody .ml-form-fieldRow .ml-field-group select.form-control) { font-size: 16px !important; }
   .ml-form-wrap :global(.ml-embedded button) { min-height: 44px; }
   @media (max-width: 640px) {
     .form { padding: 22px; }
