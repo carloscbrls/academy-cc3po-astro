@@ -1,0 +1,76 @@
+---
+// The application form — MailerLite embedded form "Academy — Application"
+// (form 206369662546478121, embed r5CjDH), ruled by Carlos 2026-12-09:
+// Academy applications run on MailerLite native forms. A submission joins
+// the MailerLite group "Academy — Students & Applicants", whose welcome
+// automation is the applicant's first reply.
+//
+// The surrounding page copy (heading, notes, fineprint) is carried over
+// verbatim from ApplicationForm.astro — only the form mechanism changed.
+// The native spine form (ApplicationForm.astro) still serves /es/apply.
+import { deposit } from '../config/academy.mjs';
+
+const s = {
+  heading: 'Apply for a seat',
+  sub: "Twenty seats. Applications are read by a human. We want people who are building or running something — not people collecting certificates.",
+  noteFreeT: 'Free to attend.',
+  noteFree: `Every session, for the full year. A ${deposit.rangeLabel} commitment deposit holds your seat — refunded when you attend.`,
+  noteCappedT: 'Capped.',
+  noteCapped: 'Twenty seats per session. A small room where everyone ships something beats a big room where nobody does.',
+  noteMonthlyT: 'Monthly to start.',
+  noteMonthly: "Two-hour sessions, evenings, in Stockton. Come to one and see if it's for you — no obligation. Sessions 1–6 run monthly so there is time to build between them; we go twice monthly once the room holds.",
+  fineprint: "We'll email you within a week either way. If we're not a fit, we'll tell you — and point you at something better if we know of it. By applying you agree to our <a href=\"/code-of-conduct\">code of conduct</a> and <a href=\"/privacy\">privacy notice</a>.",
+};
+---
+
+<section class="apply" id="apply">
+  <div class="container">
+    <div class="apply-head">
+      <h2>{s.heading}</h2>
+      <p class="section-sub">{s.sub}</p>
+      <div class="notes">
+        <div class="note"><strong>{s.noteFreeT}</strong> {s.noteFree}</div>
+        <div class="note"><strong>{s.noteCappedT}</strong> {s.noteCapped}</div>
+        <div class="note"><strong>{s.noteMonthlyT}</strong> {s.noteMonthly}</div>
+      </div>
+    </div>
+
+    <div class="form ml-form-wrap">
+      <div class="ml-embedded" data-form="r5CjDH"></div>
+      <p class="fineprint" set:html={s.fineprint}></p>
+    </div>
+  </div>
+</section>
+
+<!-- MailerLite Universal -->
+<script is:inline>
+  (function(w,d,e,u,f,l,n){w[f]=w[f]||function(){(w[f].q=w[f].q||[])
+  .push(arguments);},l=d.createElement(e),l.async=1,l.src=u,
+  n=d.getElementsByTagName(e)[0],n.parentNode.insertBefore(l,n);})
+  (window,document,'script','https://assets.mailerlite.com/js/universal.js','ml');
+  ml('account', '2823313');
+</script>
+<!-- End MailerLite Universal -->
+
+<style>
+  .apply { padding: 70px 0 80px; }
+  .apply-head { max-width: 760px; margin-bottom: 40px; }
+  h2 { font-size: clamp(1.9rem, 4vw, 2.7rem); font-weight: 800; letter-spacing: -0.02em; }
+  .section-sub { color: var(--text-muted); margin: 14px 0 26px; }
+  .notes { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+  .note {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 16px 18px;
+    color: var(--text-muted); font-size: 0.9rem;
+  }
+  .note strong { color: var(--accent); }
+  .form {
+    background: var(--bg-card); border: 1px solid var(--border);
+    border-radius: var(--radius); padding: 32px; max-width: 820px;
+  }
+  .fineprint { color: var(--text-dim); font-size: 0.84rem; margin: 16px 0 0; }
+  .fineprint a { color: var(--text-muted); text-decoration: underline; }
+  @media (max-width: 640px) {
+    .form { padding: 22px; }
+  }
+</style>
